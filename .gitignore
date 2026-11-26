@@ -1,7 +1,1 @@
 node_modules
-server/node_modules
-dist
-.env
-server/.env
-.env.local
-*.log
