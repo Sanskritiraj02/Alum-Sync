@@ -51,8 +51,8 @@ const Network = () => {
   ];
 
   return (
-    <div className="max-w-[1100px] mx-auto px-4 sm:px-6 py-6 md:h-[calc(100vh-70px)] md:overflow-y-auto no-scrollbar">
-      <h1 className="font-sora text-2xl font-bold text-text-main">Alumni Network</h1>
+    <div className="max-w-[1100px] mx-auto px-3 sm:px-6 py-5 sm:py-6">
+      <h1 className="font-sora text-xl sm:text-2xl font-bold text-text-main">Alumni Network</h1>
       <p className="text-sm text-text-muted mt-1 mb-6">
         Discover and connect with {filteredAlumni.length} verified alumni
       </p>
@@ -60,10 +60,10 @@ const Network = () => {
       {/* Stat Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
         {stats.map((s) => (
-          <div key={s.label} className="as-card p-4">
-            <div className="font-sora text-2xl font-extrabold text-accent-violet">{s.num}</div>
+          <div key={s.label} className="as-card p-3.5 sm:p-4 min-w-0">
+            <div className="font-sora text-xl sm:text-2xl font-extrabold text-accent-violet truncate">{s.num}</div>
             <div className="text-xs text-text-muted mt-1">{s.label}</div>
-            <div className={`text-[11px] mt-1 font-semibold ${s.up ? "text-success" : "text-destructive"}`}>
+            <div className={`text-[11px] mt-1 font-semibold truncate ${s.up ? "text-success" : "text-destructive"}`}>
               {s.chg}
             </div>
           </div>
@@ -81,18 +81,18 @@ const Network = () => {
       )}
 
       {!loading && filteredAlumni?.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
           {filteredAlumni.map((person) => (
-            <div key={person.id} className="as-card p-4 hover:border-primary/40 transition-all flex flex-col">
+            <div key={person.id} className="as-card p-4 hover:border-primary/40 transition-all flex flex-col min-w-0">
               <div
-                className="w-[50px] h-[50px] rounded-full flex items-center justify-center font-extrabold text-[15px] text-white mb-2.5"
+                className="w-[50px] h-[50px] rounded-full flex items-center justify-center font-extrabold text-[15px] text-white mb-2.5 shrink-0"
                 style={{ background: person.avatarColor }}
               >
                 {person.avatar}
               </div>
-              <div className="font-bold text-sm text-text-main">{person.name}</div>
+              <div className="font-bold text-sm text-text-main truncate">{person.name}</div>
               {person.email && <div className="text-xs text-text-muted mt-0.5 break-all">{person.email}</div>}
-              {person.role && <div className="text-xs text-text-muted mt-1">{person.role}</div>}
+              {person.role && <div className="text-xs text-text-muted mt-1 break-words">{person.role}</div>}
               {person.batch && <div className="text-[11px] text-accent-violet font-semibold mt-1">{person.batch}</div>}
 
               <div className="flex flex-wrap gap-1.5 mt-2">
@@ -106,18 +106,18 @@ const Network = () => {
                 ))}
               </div>
 
-              <div className="flex gap-1.5 mt-auto pt-3">
+              <div className="flex gap-2 mt-auto pt-3">
                 <button
                   type="button"
                   onClick={() => handleConnect(person)}
-                  className="text-xs font-bold text-white bg-primary-violet px-3 py-1.5 rounded-lg hover:opacity-90 transition-all active:scale-95"
+                  className="flex-1 min-h-[40px] text-xs font-bold text-white bg-primary-violet px-3 py-2 rounded-lg hover:opacity-90 transition-all active:scale-95"
                 >
                   Connect
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate(`${basePath}/messages`)}
-                  className="text-xs font-bold text-primary-violet border border-border-subtle px-3 py-1.5 rounded-lg hover:bg-hover-bg transition-all active:scale-95"
+                  className="flex-1 min-h-[40px] text-xs font-bold text-primary-violet border border-border-subtle px-3 py-2 rounded-lg hover:bg-hover-bg transition-all active:scale-95"
                 >
                   Message
                 </button>

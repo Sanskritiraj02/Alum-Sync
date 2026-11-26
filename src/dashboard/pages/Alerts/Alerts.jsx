@@ -7,17 +7,17 @@ const Alerts = () => {
   const unreadCount = notifications.filter((n) => !n.read).length;
 
   return (
-    <div className="max-w-[800px] mx-auto px-4 sm:px-6 py-6 md:h-[calc(100vh-70px)] md:overflow-y-auto no-scrollbar">
-      <div className="flex items-start justify-between flex-wrap gap-2">
+    <div className="max-w-[800px] mx-auto px-3 sm:px-6 py-5 sm:py-6">
+      <div className="flex items-start justify-between flex-wrap gap-2 mb-6">
         <div>
-          <h1 className="font-sora text-2xl font-bold text-text-main">Notifications</h1>
-          <p className="text-sm text-text-muted mt-1 mb-6">Stay updated on your network activity</p>
+          <h1 className="font-sora text-xl sm:text-2xl font-bold text-text-main">Notifications</h1>
+          <p className="text-sm text-text-muted mt-1">Stay updated on your network activity</p>
         </div>
         {unreadCount > 0 && (
           <button
             type="button"
             onClick={markAllNotificationsRead}
-            className="text-xs font-bold text-primary-violet hover:underline mt-1"
+            className="text-xs font-bold text-primary-violet hover:underline min-h-[40px] px-2"
           >
             Mark all as read ({unreadCount})
           </button>
@@ -40,7 +40,7 @@ const Alerts = () => {
             <div
               key={n.id}
               onClick={() => markNotificationRead(n.id)}
-              className={`flex items-start gap-3 px-4 py-3.5 cursor-pointer transition-colors hover:bg-hover-bg ${
+              className={`flex items-start gap-3 px-3.5 sm:px-4 py-3.5 cursor-pointer transition-colors hover:bg-hover-bg ${
                 i !== notifications.length - 1 ? "border-b border-border-subtle" : ""
               } ${!n.read ? "bg-accent" : ""}`}
             >
@@ -51,11 +51,16 @@ const Alerts = () => {
                 {n.avatar}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-[12.5px] text-text-muted leading-relaxed">
-                  <strong className="text-text-main">{n.name}</strong> {n.message}
-                </p>
+                <div className="flex items-start justify-between gap-2">
+                  <p className="text-[12.5px] sm:text-[13px] text-text-muted leading-relaxed break-words min-w-0">
+                    <strong className="text-text-main">{n.name}</strong> {n.message}
+                  </p>
+                  {!n.read && (
+                    <span className="w-2 h-2 rounded-full bg-primary-violet shrink-0 mt-1.5" aria-label="Unread" />
+                  )}
+                </div>
+                <span className="text-[11px] text-text-muted mt-1 block">{n.time}</span>
               </div>
-              <span className="text-[11px] text-text-muted whitespace-nowrap flex-shrink-0">{n.time}</span>
             </div>
           ))}
         </div>

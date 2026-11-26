@@ -27,16 +27,16 @@ export default function ForgotPasswordPage() {
 
   return (
     <div id="alumsync-app" className="alumsync-app">
-      <div className="min-h-screen bg-slate-950 flex flex-col justify-center px-4 py-12">
+      <div className="min-h-dvh bg-slate-950 flex flex-col justify-center px-3 sm:px-4 pt-8 pb-20 sm:py-12">
       <div className="max-w-md w-full mx-auto">
         <Link
           to="/login"
-          className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white mb-6 no-underline"
+          className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white mb-5 sm:mb-6 no-underline min-h-[44px]"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Login
         </Link>
 
-        <div className="bg-white rounded-2xl p-8 shadow-2xl border border-slate-200">
+        <div className="bg-white rounded-2xl p-5 sm:p-8 shadow-2xl border border-slate-200">
           <h1 className="text-2xl font-bold text-slate-900">Reset your password</h1>
           <p className="text-sm text-slate-500 mt-1 mb-6">
             Enter your email address and we will send you a password reset link.

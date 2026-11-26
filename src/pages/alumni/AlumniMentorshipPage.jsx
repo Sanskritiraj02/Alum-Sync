@@ -97,19 +97,19 @@ export default function AlumniMentorshipPage() {
             {connections.map((c) => (
               <div
                 key={c.id}
-                className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex items-center justify-between gap-4"
+                className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 min-w-0"
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 min-w-0">
                   <Avatar name={c.student?.full_name || "Student"} src={c.student?.avatar_url} />
-                  <div>
-                    <h3 className="text-sm font-bold text-slate-900">{c.student?.full_name}</h3>
-                    <p className="text-xs text-slate-500">{c.student?.email}</p>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-bold text-slate-900 truncate">{c.student?.full_name}</h3>
+                    <p className="text-xs text-slate-500 truncate">{c.student?.email}</p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => openChatWithStudent(c.student_id)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[42px] py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700 shrink-0"
                 >
                   <MessageSquare className="w-4 h-4" /> Chat
                 </button>
@@ -148,18 +148,18 @@ export default function AlumniMentorshipPage() {
                 </div>
 
                 {req.status === "pending" && (
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto">
                     <button
                       type="button"
                       onClick={() => setRespondingTo({ ...req, intendedAction: "accepted" })}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700"
+                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[42px] py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700"
                     >
                       <CheckCircle2 className="w-4 h-4" /> Accept
                     </button>
                     <button
                       type="button"
                       onClick={() => setRespondingTo({ ...req, intendedAction: "rejected" })}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-rose-200 text-rose-600 text-xs font-semibold hover:bg-rose-50"
+                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[42px] py-2 rounded-xl border border-rose-200 text-rose-600 text-xs font-semibold hover:bg-rose-50"
                     >
                       <XCircle className="w-4 h-4" /> Decline
                     </button>

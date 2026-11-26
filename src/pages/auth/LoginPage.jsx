@@ -34,16 +34,16 @@ export default function LoginPage() {
 
   return (
     <div id="alumsync-app" className="alumsync-app">
-      <div className="min-h-screen bg-slate-950 flex flex-col justify-center px-4 py-12">
+      <div className="min-h-dvh bg-slate-950 flex flex-col justify-center px-3 sm:px-4 pt-8 pb-20 sm:py-12">
       <div className="max-w-md w-full mx-auto">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white mb-6 no-underline"
+          className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white mb-5 sm:mb-6 no-underline min-h-[44px]"
         >
           <ArrowLeft className="w-4 h-4" /> Back to AlumSync Home
         </Link>
 
-        <div className="bg-white rounded-2xl p-8 shadow-2xl border border-slate-200">
+        <div className="bg-white rounded-2xl p-5 sm:p-8 shadow-2xl border border-slate-200">
           <div className="flex items-center gap-2.5 mb-6">
             <div className="w-9 h-9 rounded-xl bg-brand-600 text-white font-display font-extrabold text-sm flex items-center justify-center">
               AS

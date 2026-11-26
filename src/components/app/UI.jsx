@@ -126,16 +126,16 @@ export function EmptyState({ icon: Icon, title, description, action }) {
 export function ErrorBanner({ message, onRetry }) {
   if (!message) return null;
   return (
-    <div className="bg-rose-50 border border-rose-200 text-rose-800 rounded-xl p-4 flex items-center justify-between gap-4 mb-5">
-      <div className="flex items-center gap-3">
-        <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0" />
-        <p className="text-sm font-medium">{message}</p>
+    <div className="bg-rose-50 border border-rose-200 text-rose-800 rounded-xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-5">
+      <div className="flex items-start sm:items-center gap-3 min-w-0">
+        <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5 sm:mt-0" />
+        <p className="text-sm font-medium break-words">{message}</p>
       </div>
       {onRetry && (
         <button
           type="button"
           onClick={onRetry}
-          className="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700"
+          className="px-4 min-h-[40px] py-1.5 rounded-lg bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700 self-start sm:self-auto shrink-0"
         >
           Retry
         </button>
@@ -148,13 +148,14 @@ export function Modal({ open, onClose, title, children, maxWidth = "max-w-lg" })
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm">
-      <div className={`bg-white rounded-2xl border border-slate-200 shadow-2xl w-full ${maxWidth} max-h-[90vh] flex flex-col`}>
-        <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-slate-100">
-          <h3 className="text-base sm:text-lg font-bold text-slate-900">{title}</h3>
+      <div className={`bg-white rounded-2xl border border-slate-200 shadow-2xl w-full ${maxWidth} max-h-[90dvh] flex flex-col overflow-hidden`}>
+        <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100 shrink-0">
+          <h3 className="text-base sm:text-lg font-bold text-slate-900 min-w-0 truncate">{title}</h3>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+            aria-label="Close modal"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -174,15 +175,15 @@ export function DataTable({ columns, rows, emptyMessage = "No records found." })
     );
   }
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-      <div className="overflow-x-auto">
+    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden w-full min-w-0">
+      <div className="overflow-x-auto w-full">
         <table className="w-full text-left border-collapse">
           <thead>
             <tr className="bg-slate-50 border-b border-slate-200">
               {columns.map((col) => (
                 <th
                   key={col.key}
-                  className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500 whitespace-nowrap"
+                  className="px-3 sm:px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500 whitespace-nowrap"
                 >
                   {col.label}
                 </th>
@@ -193,7 +194,7 @@ export function DataTable({ columns, rows, emptyMessage = "No records found." })
             {rows.map((row, idx) => (
               <tr key={row.id || idx} className="hover:bg-slate-50/70 transition-colors">
                 {columns.map((col) => (
-                  <td key={col.key} className="px-4 py-3.5 text-sm text-slate-700 align-middle">
+                  <td key={col.key} className="px-3 sm:px-4 py-3.5 text-sm text-slate-700 align-middle">
                     {col.render ? col.render(row) : row[col.key] ?? "—"}
                   </td>
                 ))}
@@ -219,8 +220,8 @@ export function SkillTagInput({ value = [], onChange, placeholder = "Add a skill
   };
 
   return (
-    <div>
-      <div className="flex gap-2">
+    <div className="min-w-0">
+      <div className="flex flex-col xs:flex-row sm:flex-row gap-2">
         <input
           type="text"
           value={input}
@@ -232,12 +233,12 @@ export function SkillTagInput({ value = [], onChange, placeholder = "Add a skill
             }
           }}
           placeholder={placeholder}
-          className="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500"
+          className="flex-1 min-w-0 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500"
         />
         <button
           type="button"
           onClick={addSkill}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800"
+          className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[44px] py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 shrink-0"
         >
           <Plus className="w-4 h-4" /> Add
         </button>
@@ -253,7 +254,8 @@ export function SkillTagInput({ value = [], onChange, placeholder = "Add a skill
               <button
                 type="button"
                 onClick={() => onChange(value.filter((s) => s !== skill))}
-                className="hover:text-brand-900"
+                className="hover:text-brand-900 p-0.5"
+                aria-label={`Remove ${skill}`}
               >
                 <X className="w-3.5 h-3.5" />
               </button>

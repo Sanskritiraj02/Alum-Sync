@@ -130,14 +130,14 @@ export default function AlumniProfilePage() {
 
       <form onSubmit={handleSave} className="space-y-6">
         {/* Photo & Identity */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col sm:flex-row items-center gap-6">
+        <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
           <Avatar name={form.full_name} src={form.avatar_url} size="xl" />
-          <div className="flex-1 text-center sm:text-left">
+          <div className="flex-1 text-center sm:text-left min-w-0">
             <h2 className="text-base font-bold text-slate-900">{form.full_name || "Alumni Member"}</h2>
             <p className="text-xs text-slate-500 mt-0.5">
               Upload a professional photograph (PNG, JPEG, or WebP up to 5MB).
             </p>
-            <label className="inline-flex items-center gap-2 mt-3 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold cursor-pointer hover:bg-slate-800">
+            <label className="inline-flex items-center justify-center gap-2 mt-3 px-4 min-h-[42px] py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold cursor-pointer hover:bg-slate-800">
               {uploadingPhoto ? <Loader2 className="w-4 h-4 animate-spin" /> : <Camera className="w-4 h-4" />}
               {uploadingPhoto ? "Uploading..." : "Upload Photo"}
               <input type="file" accept="image/png,image/jpeg,image/webp" onChange={handleAvatarUpload} className="hidden" />
@@ -146,7 +146,7 @@ export default function AlumniProfilePage() {
         </div>
 
         {/* Career & Education */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
           <h2 className="text-base font-bold text-slate-900">Career & Educational Information</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -274,7 +274,7 @@ export default function AlumniProfilePage() {
         </div>
 
         {/* Experience Timeline */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-slate-900">Work Experience History</h2>
             <button
@@ -339,8 +339,8 @@ export default function AlumniProfilePage() {
         </div>
 
         {/* Skills & Mentorship */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
-          <h2 className="text-base font-bold text-slate-900">Skills & Mentorship Settings</h2>
+        <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-5">
+          <h2 className="text-base font-bold text-slate-900">Skills &amp; Mentorship Settings</h2>
           <div>
             <label className="block text-xs font-semibold text-slate-700 mb-1.5">Technical & Soft Skills</label>
             <SkillTagInput value={form.skills} onChange={(skills) => setForm({ ...form, skills })} />
@@ -380,7 +380,7 @@ export default function AlumniProfilePage() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 disabled:opacity-60"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-[44px] py-2.5 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 disabled:opacity-60"
           >
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             Save Alumni Profile

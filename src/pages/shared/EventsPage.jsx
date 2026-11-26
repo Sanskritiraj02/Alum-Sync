@@ -146,12 +146,12 @@ export default function EventsPage() {
           description="Check back soon for upcoming alumni webinars, workshops, and reunions."
         />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
           {events.map((ev) => (
-            <div key={ev.id} className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+            <div key={ev.id} className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm flex flex-col justify-between min-w-0">
               <div>
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center flex-wrap gap-2">
                     <span className="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-semibold capitalize">
                       {ev.event_type.replace("_", " ")}
                     </span>
@@ -161,31 +161,32 @@ export default function EventsPage() {
                     <button
                       type="button"
                       onClick={() => handleDelete(ev.id)}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50"
+                      aria-label="Delete event"
+                      className="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 shrink-0"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
                   )}
                 </div>
 
-                <h3 className="text-lg font-bold text-slate-900 mt-3">{ev.title}</h3>
-                <p className="text-sm text-slate-600 mt-2 leading-relaxed">{ev.description}</p>
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-3 break-words">{ev.title}</h3>
+                <p className="text-sm text-slate-600 mt-2 leading-relaxed break-words">{ev.description}</p>
 
                 <div className="mt-4 space-y-2 text-xs text-slate-600">
                   <div className="flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-brand-600" />
+                    <Calendar className="w-4 h-4 text-brand-600 shrink-0" />
                     <span>{new Date(ev.event_date).toLocaleString()}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     {ev.is_virtual ? (
-                      <Globe className="w-4 h-4 text-sky-600" />
+                      <Globe className="w-4 h-4 text-sky-600 shrink-0" />
                     ) : (
-                      <MapPin className="w-4 h-4 text-emerald-600" />
+                      <MapPin className="w-4 h-4 text-emerald-600 shrink-0" />
                     )}
-                    <span>{ev.is_virtual ? "Virtual Event" : ev.location || "Campus"}</span>
+                    <span className="break-words">{ev.is_virtual ? "Virtual Event" : ev.location || "Campus"}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Users className="w-4 h-4 text-slate-500" />
+                    <Users className="w-4 h-4 text-slate-500 shrink-0" />
                     <span>
                       {ev.registrationsCount} registered
                       {ev.max_attendees ? ` / ${ev.max_attendees} seats` : ""}
@@ -194,14 +195,14 @@ export default function EventsPage() {
                 </div>
               </div>
 
-              <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                <span className="text-xs text-slate-400">
+              <div className="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <span className="text-xs text-slate-400 truncate">
                   Hosted by {ev.organizer?.full_name || "Institution"}
                 </span>
                 <button
                   type="button"
                   onClick={() => toggleRegistration(ev)}
-                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-colors ${
+                  className={`inline-flex items-center justify-center gap-1.5 px-4 min-h-[42px] py-2 rounded-xl text-xs font-semibold transition-colors w-full sm:w-auto ${
                     ev.isRegistered
                       ? "bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100"
                       : "bg-brand-600 text-white hover:bg-brand-700"
@@ -228,7 +229,7 @@ export default function EventsPage() {
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"
             />
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">Event Type</label>
               <select
@@ -245,7 +246,7 @@ export default function EventsPage() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Date & Time</label>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">Date &amp; Time</label>
               <input
                 type="datetime-local"
                 required
@@ -264,7 +265,7 @@ export default function EventsPage() {
             />
             <label htmlFor="ev-virtual" className="text-sm text-slate-700">Virtual Event</label>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
                 {form.is_virtual ? "Meeting Link" : "Location"}

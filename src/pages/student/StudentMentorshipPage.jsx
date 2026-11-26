@@ -89,13 +89,13 @@ export default function StudentMentorshipPage() {
             {connections.map((conn) => (
               <div
                 key={conn.id}
-                className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex items-center justify-between gap-4"
+                className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 min-w-0"
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 min-w-0">
                   <Avatar name={conn.alumni?.full_name || "Mentor"} src={conn.alumni?.avatar_url} />
-                  <div>
-                    <h3 className="text-sm font-bold text-slate-900">{conn.alumni?.full_name}</h3>
-                    <p className="text-xs text-slate-500">
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-bold text-slate-900 truncate">{conn.alumni?.full_name}</h3>
+                    <p className="text-xs text-slate-500 truncate">
                       {[conn.alumni?.job_title, conn.alumni?.company].filter(Boolean).join(" • ")}
                     </p>
                     <div className="mt-1">
@@ -106,7 +106,7 @@ export default function StudentMentorshipPage() {
                 <button
                   type="button"
                   onClick={() => openChatWithMentor(conn.alumni_user_id || conn.alumni?.user_id)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[42px] py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700 shrink-0"
                 >
                   <MessageSquare className="w-4 h-4" /> Message
                 </button>

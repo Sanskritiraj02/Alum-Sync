@@ -35,7 +35,7 @@ function BackendStatus() {
 
   return (
     <div
-      className={`fixed bottom-4 left-4 z-[45] rounded-full border px-4 py-2 text-xs font-medium shadow-lg backdrop-blur-md ${styles[status]}`}
+      className={`hidden md:inline-flex items-center fixed bottom-4 left-4 z-[45] rounded-full border px-3.5 py-1.5 text-xs font-medium shadow-lg backdrop-blur-md pointer-events-none ${styles[status]}`}
       role="status"
       aria-live="polite"
     >

@@ -119,8 +119,8 @@ export default function AlumniDirectoryPage() {
             placeholder="Location (e.g. Bengaluru)"
             className="px-3.5 py-2 rounded-xl border border-slate-300 text-sm"
           />
-          <div className="flex items-center justify-between gap-2">
-            <label className="flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <label className="flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer min-h-[40px]">
               <input
                 type="checkbox"
                 checked={filters.available}
@@ -130,7 +130,7 @@ export default function AlumniDirectoryPage() {
             </label>
             <button
               type="submit"
-              className="px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700"
+              className="px-4 min-h-[42px] py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700"
             >
               Search
             </button>
@@ -201,11 +201,11 @@ export default function AlumniDirectoryPage() {
                 )}
               </div>
 
-              <div className="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2">
+              <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setDetailAlumnus(alumnus)}
-                  className="flex-1 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  className="flex-1 min-w-[110px] min-h-[40px] py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                 >
                   View Profile
                 </button>
@@ -213,7 +213,7 @@ export default function AlumniDirectoryPage() {
                   <button
                     type="button"
                     onClick={() => setRequestAlumnus(alumnus)}
-                    className="flex-1 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700"
+                    className="flex-1 min-w-[110px] min-h-[40px] py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700"
                   >
                     Request Mentor
                   </button>

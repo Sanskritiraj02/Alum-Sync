@@ -135,11 +135,11 @@ export default function AlumniDashboard() {
         />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-          <div className="flex items-center justify-between mb-4">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
+        <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm min-w-0">
+          <div className="flex items-center justify-between gap-2 mb-4">
             <h2 className="text-base font-bold text-slate-900">Recent Mentorship Requests</h2>
-            <Link to="/alumni/mentorship" className="text-xs font-semibold text-brand-600 no-underline">
+            <Link to="/alumni/mentorship" className="text-xs font-semibold text-brand-600 no-underline shrink-0">
               Manage All
             </Link>
           </div>
@@ -151,18 +151,18 @@ export default function AlumniDashboard() {
               {data.recentRequests.map((req) => (
                 <div
                   key={req.id}
-                  className="p-4 rounded-xl border border-slate-200 flex items-start justify-between gap-4"
+                  className="p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4"
                 >
-                  <div>
-                    <div className="flex items-center gap-2">
+                  <div className="min-w-0">
+                    <div className="flex items-center flex-wrap gap-2">
                       <span className="text-sm font-semibold text-slate-900">{req.topic}</span>
                       <StatusBadge status={req.status} />
                     </div>
-                    <p className="text-xs text-slate-600 mt-1 line-clamp-2">{req.message}</p>
+                    <p className="text-xs text-slate-600 mt-1 line-clamp-2 break-words">{req.message}</p>
                   </div>
                   <Link
                     to="/alumni/mentorship"
-                    className="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold no-underline shrink-0"
+                    className="w-full sm:w-auto text-center px-3.5 min-h-[38px] py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold no-underline shrink-0 inline-flex items-center justify-center"
                   >
                     Review
                   </Link>
@@ -172,7 +172,7 @@ export default function AlumniDashboard() {
           )}
         </div>
 
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+        <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-2.5 min-w-0">
           <h2 className="text-base font-bold text-slate-900 mb-2">Quick Actions</h2>
           <Link
             to="/alumni/profile"

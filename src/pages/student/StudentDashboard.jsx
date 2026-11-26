@@ -136,25 +136,25 @@ export default function StudentDashboard() {
                   key={alumnus.id}
                   className="p-4 rounded-xl border border-slate-200 hover:border-brand-300 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
-                  <div className="flex items-start gap-3">
+                  <div className="flex items-start gap-3 min-w-0">
                     <Avatar name={alumnus.full_name} src={alumnus.avatar_url} />
-                    <div>
+                    <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         <h3 className="text-sm font-bold text-slate-900">{alumnus.full_name}</h3>
                         <span className="px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 text-xs font-bold">
                           {alumnus.matchingScore}% Match
                         </span>
                       </div>
-                      <p className="text-xs text-slate-600 mt-0.5">
+                      <p className="text-xs text-slate-600 mt-0.5 break-words">
                         {[alumnus.job_title, alumnus.company].filter(Boolean).join(" • ") || "Verified Alumnus"}
                       </p>
-                      <p className="text-xs text-slate-500 mt-1">{alumnus.reasons?.[0]}</p>
+                      <p className="text-xs text-slate-500 mt-1 break-words">{alumnus.reasons?.[0]}</p>
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => setSelectedAlumnus(alumnus)}
-                    className="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 shrink-0"
+                    className="w-full sm:w-auto min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 shrink-0"
                   >
                     Request Mentorship
                   </button>

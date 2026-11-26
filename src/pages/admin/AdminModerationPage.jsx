@@ -93,7 +93,8 @@ export default function AdminModerationPage() {
             type="button"
             onClick={() => updatePost(p.id, { is_approved: !p.is_approved })}
             title={p.is_approved ? "Hide Post" : "Approve Post"}
-            className="p-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200"
+            aria-label={p.is_approved ? "Hide Post" : "Approve Post"}
+            className="p-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200"
           >
             {p.is_approved ? <EyeOff className="w-4 h-4" /> : <CheckCircle2 className="w-4 h-4 text-emerald-600" />}
           </button>
@@ -101,7 +102,8 @@ export default function AdminModerationPage() {
             type="button"
             onClick={() => updatePost(p.id, { is_pinned: !p.is_pinned })}
             title={p.is_pinned ? "Unpin Post" : "Pin Post"}
-            className={`p-1.5 rounded-lg ${
+            aria-label={p.is_pinned ? "Unpin Post" : "Pin Post"}
+            className={`p-2 rounded-lg ${
               p.is_pinned ? "bg-amber-100 text-amber-700" : "bg-slate-100 text-slate-600"
             }`}
           >
@@ -111,7 +113,8 @@ export default function AdminModerationPage() {
             type="button"
             onClick={() => deletePost(p.id)}
             title="Delete Post"
-            className="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100"
+            aria-label="Delete Post"
+            className="p-2 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100"
           >
             <Trash2 className="w-4 h-4" />
           </button>

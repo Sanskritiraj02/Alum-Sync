@@ -111,18 +111,18 @@ const handleOAuth = async (provider, isSignupTab = false) => {
                         </div>
                         <div className="field">
                             <label>Email Address</label>
-                            <input className="field"
+                            <input
                             type="email" placeholder="you@institution.edu" name="email" value={loginData.email} onChange={(e) => setLoginData({ ...loginData, email: e.target.value})} />
                         </div>
                         <div className="field">
                             <label>Password</label>
-                            <input className="field" type="password" placeholder="Enter your password" name="password"value={loginData.password}  onChange={(e) =>setLoginData({ ...loginData, password: e.target.value })
+                            <input type="password" placeholder="Enter your password" name="password" value={loginData.password} onChange={(e) =>setLoginData({ ...loginData, password: e.target.value })
                             }/>
                         </div>
                         <div className="forgot">
                             <a href="/forgot-password" onClick={(e) => { e.preventDefault(); navigate("/forgot-password"); }}>Forgot password?</a>
                         </div>
-                        <button className="submit-btn" onClick={handleLogin}>Log In to AlumSync</button>
+                        <button type="button" className="submit-btn" onClick={handleLogin}>Log In to AlumSync</button>
                         <div className="form-footer">Don't have an account? <a onClick={() => switchTab('signup')}>Sign up free</a></div>
                     </div>
                     )}
@@ -169,11 +169,12 @@ const handleOAuth = async (provider, isSignupTab = false) => {
                         <div>
                             <div className="role-label">I am joining as a...</div>
                             <div className="role-select-wrap">
-                                <button className={`role-btn ${role === "Student" ? "selected" : ""}`}onClick={() => setRole("Student")}>🎓 Student</button>
-                                <button className={`role-btn ${role === "Alumni" ? "selected" : ""}`}onClick={() => setRole("Alumni")}>🏢 Alumni</button> <button className={`role-btn ${role === "Admin" ? "selected" : ""}`}onClick={() => setRole("Admin")}>⚙️ Admin</button>
+                                <button type="button" className={`role-btn ${role === "Student" ? "selected" : ""}`} onClick={() => setRole("Student")}>🎓 Student</button>
+                                <button type="button" className={`role-btn ${role === "Alumni" ? "selected" : ""}`} onClick={() => setRole("Alumni")}>🏢 Alumni</button>
+                                <button type="button" className={`role-btn ${role === "Admin" ? "selected" : ""}`} onClick={() => setRole("Admin")}>⚙️ Admin</button>
                             </div>
                         </div>
-                        <button className="submit-btn" onClick={handleSignup}>Create My Account →</button>
+                        <button type="button" className="submit-btn" onClick={handleSignup}>Create My Account →</button>
                         <div className="form-footer">
                             Already have an account? 
                             <a onClick={() => switchTab('login')}> Log in</a>

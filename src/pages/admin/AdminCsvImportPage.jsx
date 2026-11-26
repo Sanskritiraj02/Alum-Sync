@@ -127,13 +127,13 @@ export default function AdminCsvImportPage() {
       <ErrorBanner message={error} />
 
       {/* Upload Form */}
-      <form onSubmit={handlePreview} className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
-        <label className="flex flex-col items-center justify-center gap-2 py-8 px-4 rounded-xl border-2 border-dashed border-slate-300 hover:border-brand-500 cursor-pointer bg-slate-50/70">
-          <UploadCloud className="w-8 h-8 text-brand-600" />
-          <span className="text-sm font-semibold text-slate-800">
+      <form onSubmit={handlePreview} className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4 min-w-0">
+        <label className="flex flex-col items-center justify-center gap-2 py-8 px-4 rounded-xl border-2 border-dashed border-slate-300 hover:border-brand-500 cursor-pointer bg-slate-50/70 text-center">
+          <UploadCloud className="w-8 h-8 text-brand-600 shrink-0" />
+          <span className="text-sm font-semibold text-slate-800 break-all">
             {file ? `${file.name} (${(file.size / 1024).toFixed(1)} KB)` : "Select Alumni CSV File"}
           </span>
-          <span className="text-xs text-slate-500">
+          <span className="text-xs text-slate-500 max-w-lg">
             Required columns: email, full_name (or first_name + last_name). Optional: company, job_title, industry, graduation_year, skills
           </span>
           <input
@@ -148,7 +148,7 @@ export default function AdminCsvImportPage() {
           <button
             type="submit"
             disabled={!file || previewing}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 disabled:opacity-50"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[44px] py-2.5 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 disabled:opacity-50"
           >
             {previewing ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileSpreadsheet className="w-4 h-4" />}
             {previewing ? "Validating CSV..." : "Validate & Preview Records"}
@@ -158,20 +158,20 @@ export default function AdminCsvImportPage() {
 
       {/* Preview Stage */}
       {preview && (
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <h2 className="text-lg font-bold text-slate-900">Validation Preview: {preview.fileName}</h2>
-              <p className="text-xs text-slate-500">
+        <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-5 min-w-0">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="min-w-0">
+              <h2 className="text-base sm:text-lg font-bold text-slate-900 break-all">Validation Preview: {preview.fileName}</h2>
+              <p className="text-xs text-slate-500 mt-0.5">
                 Total Rows: {preview.totalRows} • Valid: {preview.validRows.length} • Duplicates:{" "}
                 {preview.duplicateRows.length} • Validation Errors: {preview.errorRows.length}
               </p>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2 w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => setPreview(null)}
-                className="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700"
+                className="flex-1 sm:flex-initial px-4 min-h-[42px] py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700"
               >
                 Discard
               </button>
@@ -179,7 +179,7 @@ export default function AdminCsvImportPage() {
                 type="button"
                 disabled={preview.validRows.length === 0 || committing}
                 onClick={handleCommit}
-                className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 disabled:opacity-50"
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 min-h-[42px] py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 disabled:opacity-50"
               >
                 {committing && <Loader2 className="w-4 h-4 animate-spin" />}
                 Import {preview.validRows.length} Valid Record(s)

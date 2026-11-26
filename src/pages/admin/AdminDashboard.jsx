@@ -111,18 +111,18 @@ export default function AdminDashboard() {
       </div>
 
       {/* Analytics Charts */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+        <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm min-w-0">
           <h2 className="text-base font-bold text-slate-900 mb-4">Alumni by Industry</h2>
           {(analytics.byIndustry || []).length === 0 ? (
             <p className="text-sm text-slate-400">No industry data recorded yet.</p>
           ) : (
             <div className="space-y-3">
               {analytics.byIndustry.map((item) => (
-                <div key={item.name}>
-                  <div className="flex justify-between text-xs font-semibold text-slate-700 mb-1">
-                    <span>{item.name}</span>
-                    <span>{item.count}</span>
+                <div key={item.name} className="min-w-0">
+                  <div className="flex justify-between gap-2 text-xs font-semibold text-slate-700 mb-1">
+                    <span className="truncate">{item.name}</span>
+                    <span className="shrink-0">{item.count}</span>
                   </div>
                   <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden">
                     <div
@@ -136,19 +136,19 @@ export default function AdminDashboard() {
           )}
         </div>
 
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm min-w-0">
           <h2 className="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <Building2 className="w-4 h-4 text-brand-600" /> Top Alumni Employers
+            <Building2 className="w-4 h-4 text-brand-600 shrink-0" /> Top Alumni Employers
           </h2>
           {(analytics.topCompanies || []).length === 0 ? (
             <p className="text-sm text-slate-400">No employer data recorded yet.</p>
           ) : (
             <div className="space-y-3">
               {analytics.topCompanies.map((item) => (
-                <div key={item.name}>
-                  <div className="flex justify-between text-xs font-semibold text-slate-700 mb-1">
-                    <span>{item.name}</span>
-                    <span>{item.count}</span>
+                <div key={item.name} className="min-w-0">
+                  <div className="flex justify-between gap-2 text-xs font-semibold text-slate-700 mb-1">
+                    <span className="truncate">{item.name}</span>
+                    <span className="shrink-0">{item.count}</span>
                   </div>
                   <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden">
                     <div
@@ -164,8 +164,8 @@ export default function AdminDashboard() {
       </div>
 
       {/* Recent CSV Imports */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-        <div className="flex items-center justify-between mb-4">
+      <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <h2 className="text-base font-bold text-slate-900">Recent Bulk Imports</h2>
           <Link to="/admin/import" className="text-xs font-semibold text-brand-600 no-underline">
             View Full History
@@ -177,8 +177,8 @@ export default function AdminDashboard() {
           <div className="divide-y divide-slate-100">
             {data.recentImports.map((imp) => (
               <div key={imp.id} className="py-3 flex flex-wrap items-center justify-between gap-3 text-sm">
-                <div>
-                  <p className="font-semibold text-slate-900">{imp.file_name}</p>
+                <div className="min-w-0">
+                  <p className="font-semibold text-slate-900 break-all">{imp.file_name}</p>
                   <p className="text-xs text-slate-500">
                     {new Date(imp.created_at).toLocaleString()} • {imp.imported_rows}/{imp.total_rows} imported •{" "}
                     {imp.duplicate_rows} duplicates • {imp.error_rows} errors

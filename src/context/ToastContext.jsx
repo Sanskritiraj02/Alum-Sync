@@ -24,7 +24,7 @@ export function ToastProvider({ children }) {
     <ToastContext.Provider value={{ showToast }}>
       {children}
       <div className="alumsync-app alumsync-toast-host">
-        <div className="fixed bottom-5 right-5 z-[9999] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4">
+        <div className="fixed top-4 left-3 right-3 sm:top-auto sm:left-auto sm:bottom-5 sm:right-5 z-[9999] flex flex-col gap-2 sm:max-w-sm sm:w-full pointer-events-none">
           {toasts.map((toast) => {
             const styles =
               toast.type === "success"

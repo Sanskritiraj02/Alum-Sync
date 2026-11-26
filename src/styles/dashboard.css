@@ -55,8 +55,9 @@
   --glass-bg: color-mix(in oklab, var(--surface-2) 62%, transparent);
   --glass-blur: blur(16px);
 
-  min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
+  max-width: 100%;
   overflow-x: hidden;
   background-color: var(--background);
   color: var(--foreground);
@@ -153,6 +154,20 @@
 .alumsync-app select,
 .alumsync-app textarea {
   font-family: inherit;
+  max-width: 100%;
+}
+
+.alumsync-app input,
+.alumsync-app select,
+.alumsync-app textarea {
+  min-width: 0;
+}
+
+.alumsync-app img,
+.alumsync-app video,
+.alumsync-app canvas {
+  max-width: 100%;
+  height: auto;
 }
 
 .alumsync-app button {
@@ -160,6 +175,15 @@
   background-image: none;
   color: inherit;
   cursor: pointer;
+}
+
+.alumsync-app button:focus-visible,
+.alumsync-app a:focus-visible,
+.alumsync-app input:focus-visible,
+.alumsync-app select:focus-visible,
+.alumsync-app textarea:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
 
 @layer components {

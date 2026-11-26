@@ -13,6 +13,7 @@ export default function ChatbotWidget() {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
+  const [viewportStyle, setViewportStyle] = useState(null);
   const greetingLoadedRef = useRef(false);
   const messagesEndRef = useRef(null);
 
@@ -21,6 +22,41 @@ export default function ChatbotWidget() {
       messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }
   }, [messages, isOpen]);
+
+  // Keep mobile chatbox aligned above virtual keyboard using VisualViewport API
+  useEffect(() => {
+    if (!isOpen || typeof window === "undefined") {
+      setViewportStyle(null);
+      return;
+    }
+
+    const updateViewport = () => {
+      if (window.innerWidth > 767 || !window.visualViewport) {
+        setViewportStyle(null);
+        return;
+      }
+      const vv = window.visualViewport;
+      const topOffset = Math.max(8, vv.offsetTop + 8);
+      const maxH = Math.max(260, vv.height - 16);
+      setViewportStyle({
+        top: `${topOffset}px`,
+        height: `${maxH}px`,
+        bottom: "auto",
+      });
+    };
+
+    updateViewport();
+    const vv = window.visualViewport;
+    vv?.addEventListener("resize", updateViewport);
+    vv?.addEventListener("scroll", updateViewport);
+    window.addEventListener("resize", updateViewport);
+
+    return () => {
+      vv?.removeEventListener("resize", updateViewport);
+      vv?.removeEventListener("scroll", updateViewport);
+      window.removeEventListener("resize", updateViewport);
+    };
+  }, [isOpen]);
 
   const resolveRoute = (rawRoute) => {
     if (!rawRoute) return null;
@@ -111,7 +147,7 @@ export default function ChatbotWidget() {
         type="button"
         onClick={toggleOpen}
         aria-label={isOpen ? "Close ALMA assistant" : "Open ALMA assistant"}
-        className="alma-chatbox__cta"
+        className={`alma-chatbox__cta ${isOpen ? "alma-chatbox__cta--open" : ""}`}
       >
         <span className="alma-chatbox__cta-icon" aria-hidden="true">
           💬
@@ -120,7 +156,12 @@ export default function ChatbotWidget() {
       </button>
 
       {isOpen && (
-        <div className="alma-chatbox" role="dialog" aria-label="ALMA Assistant">
+        <div
+          className="alma-chatbox"
+          style={viewportStyle || undefined}
+          role="dialog"
+          aria-label="ALMA Assistant"
+        >
           <div className="alma-chatbox__header">
             <img src="/chatbot.png" alt="ALMA" className="alma-chatbox__avatar" />
             <div className="alma-chatbox__title-wrap">

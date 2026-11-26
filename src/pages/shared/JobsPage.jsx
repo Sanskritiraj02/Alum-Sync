@@ -115,43 +115,45 @@ export default function JobsPage() {
         }
       />
 
-      <div className="bg-white rounded-2xl border border-slate-200 p-4 mb-6 flex flex-wrap gap-3 items-center">
-        <div className="relative flex-1 min-w-[220px]">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+      <div className="bg-white rounded-2xl border border-slate-200 p-4 mb-6 flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:items-center">
+        <div className="relative w-full sm:flex-1 sm:min-w-[200px]">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && loadJobs()}
             placeholder="Search role, company, or skill..."
-            className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+            className="w-full pl-9 pr-3 py-2.5 min-h-[42px] rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
           />
         </div>
-        <select
-          value={jobType}
-          onChange={(e) => setJobType(e.target.value)}
-          className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
-        >
-          <option value="all">All Types</option>
-          <option value="full_time">Full-Time</option>
-          <option value="internship">Internship</option>
-          <option value="referral">Referral</option>
-          <option value="contract">Contract</option>
-        </select>
-        <select
-          value={workMode}
-          onChange={(e) => setWorkMode(e.target.value)}
-          className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
-        >
-          <option value="all">All Modes</option>
-          <option value="remote">Remote</option>
-          <option value="hybrid">Hybrid</option>
-          <option value="onsite">On-site</option>
-        </select>
+        <div className="grid grid-cols-2 sm:flex gap-2 w-full sm:w-auto">
+          <select
+            value={jobType}
+            onChange={(e) => setJobType(e.target.value)}
+            className="w-full sm:w-auto px-3 py-2.5 min-h-[42px] rounded-xl border border-slate-300 text-sm"
+          >
+            <option value="all">All Types</option>
+            <option value="full_time">Full-Time</option>
+            <option value="internship">Internship</option>
+            <option value="referral">Referral</option>
+            <option value="contract">Contract</option>
+          </select>
+          <select
+            value={workMode}
+            onChange={(e) => setWorkMode(e.target.value)}
+            className="w-full sm:w-auto px-3 py-2.5 min-h-[42px] rounded-xl border border-slate-300 text-sm"
+          >
+            <option value="all">All Modes</option>
+            <option value="remote">Remote</option>
+            <option value="hybrid">Hybrid</option>
+            <option value="onsite">On-site</option>
+          </select>
+        </div>
         <button
           type="button"
           onClick={loadJobs}
-          className="px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold"
+          className="w-full sm:w-auto px-4 py-2.5 min-h-[42px] rounded-xl bg-slate-900 text-white text-sm font-semibold"
         >
           Filter
         </button>
@@ -217,8 +219,8 @@ export default function JobsPage() {
                 )}
               </div>
 
-              <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-                <span className="text-xs text-slate-400">
+              <div className="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <span className="text-xs text-slate-400 truncate">
                   Posted by {job.poster?.full_name || "Alumni"}
                 </span>
                 {job.application_url && (
@@ -226,7 +228,7 @@ export default function JobsPage() {
                     href={job.application_url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700 no-underline"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[40px] py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700 no-underline w-full sm:w-auto"
                   >
                     Apply Now <ExternalLink className="w-3.5 h-3.5" />
                   </a>
@@ -239,7 +241,7 @@ export default function JobsPage() {
 
       <Modal open={modalOpen} onClose={() => setModalOpen(false)} title="Post Job or Internship">
         <form onSubmit={handleCreate} className="space-y-4">
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">Role Title</label>
               <input
@@ -302,7 +304,7 @@ export default function JobsPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">Compensation / Stipend</label>
               <input

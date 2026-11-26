@@ -170,22 +170,22 @@ export default function CommunityPage() {
             </button>
           ))}
         </div>
-        <div className="flex gap-2">
-          <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+        <div className="flex gap-2 w-full md:w-auto">
+          <div className="relative flex-1 md:flex-initial min-w-0">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && loadPosts()}
               placeholder="Search posts..."
-              className="pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full pl-9 pr-3 py-2.5 min-h-[42px] rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
           </div>
           <button
             type="button"
             onClick={loadPosts}
-            className="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold"
+            className="px-4 py-2.5 min-h-[42px] rounded-xl bg-slate-900 text-white text-xs font-semibold shrink-0"
           >
             Search
           </button>
@@ -205,13 +205,13 @@ export default function CommunityPage() {
       ) : (
         <div className="space-y-4">
           {posts.map((post) => (
-            <article key={post.id} className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex items-center gap-3">
+            <article key={post.id} className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm min-w-0">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
                   <Avatar name={post.author?.full_name || "Member"} src={post.author?.avatar_url} />
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-semibold text-sm text-slate-900">
+                  <div className="min-w-0">
+                    <div className="flex items-center flex-wrap gap-1.5 sm:gap-2">
+                      <span className="font-semibold text-sm text-slate-900 truncate">
                         {post.author?.full_name || "Community Member"}
                       </span>
                       <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 capitalize">
@@ -234,15 +234,16 @@ export default function CommunityPage() {
                   <button
                     type="button"
                     onClick={() => handleDelete(post.id)}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50"
+                    aria-label="Delete post"
+                    className="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 shrink-0"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
                 )}
               </div>
 
-              {post.title && <h3 className="text-base font-bold text-slate-900 mt-4">{post.title}</h3>}
-              <p className="text-sm text-slate-700 mt-2 whitespace-pre-line leading-relaxed">{post.content}</p>
+              {post.title && <h3 className="text-base font-bold text-slate-900 mt-4 break-words">{post.title}</h3>}
+              <p className="text-sm text-slate-700 mt-2 whitespace-pre-line leading-relaxed break-words">{post.content}</p>
 
               {post.tags?.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 mt-3">
@@ -298,12 +299,12 @@ export default function CommunityPage() {
                       onChange={(e) => setCommentInput(e.target.value)}
                       onKeyDown={(e) => e.key === "Enter" && submitComment(post.id)}
                       placeholder="Write a comment..."
-                      className="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+                      className="flex-1 min-w-0 px-3.5 py-2.5 min-h-[42px] rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
                     />
                     <button
                       type="button"
                       onClick={() => submitComment(post.id)}
-                      className="px-3.5 py-2 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 inline-flex items-center gap-1.5"
+                      className="px-3.5 py-2.5 min-h-[42px] rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 inline-flex items-center gap-1.5 shrink-0"
                     >
                       <Send className="w-4 h-4" /> Reply
                     </button>

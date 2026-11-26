@@ -43,17 +43,17 @@ export default function SignupPage() {
 
   return (
     <div id="alumsync-app" className="alumsync-app">
-      <div className="min-h-screen bg-slate-950 flex flex-col justify-center px-4 py-12">
+      <div className="min-h-dvh bg-slate-950 flex flex-col justify-center px-3 sm:px-4 pt-8 pb-20 sm:py-12">
       <div className="max-w-md w-full mx-auto">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white mb-6 no-underline"
+          className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white mb-5 sm:mb-6 no-underline min-h-[44px]"
         >
           <ArrowLeft className="w-4 h-4" /> Back to AlumSync Home
         </Link>
 
-        <div className="bg-white rounded-2xl p-8 shadow-2xl border border-slate-200">
-          <h1 className="text-2xl font-bold text-slate-900">Create your AlumSync account</h1>
+        <div className="bg-white rounded-2xl p-5 sm:p-8 shadow-2xl border border-slate-200">
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900">Create your AlumSync account</h1>
           <p className="text-sm text-slate-500 mt-1 mb-6">
             Register as a Student or Alumni to join the institutional network.
           </p>
@@ -69,7 +69,7 @@ export default function SignupPage() {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">First Name</label>
                 <input

@@ -131,14 +131,14 @@ export default function AdminStudentsPage() {
         subtitle="Manage registered students, alumni, and administrator roles across the platform."
       />
 
-      <div className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex gap-2">
+      <div className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-2">
           {["all", "student", "alumni", "admin"].map((r) => (
             <button
               key={r}
               type="button"
               onClick={() => setRoleFilter(r)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold capitalize ${
+              className={`px-3 min-h-[38px] py-1.5 rounded-lg text-xs font-semibold capitalize ${
                 roleFilter === r ? "bg-brand-600 text-white" : "bg-slate-100 text-slate-600"
               }`}
             >
@@ -147,14 +147,14 @@ export default function AdminStudentsPage() {
           ))}
         </div>
 
-        <div className="relative">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+        <div className="relative w-full md:w-64 min-w-0">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Filter by name or email..."
-            className="pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-sm"
+            className="w-full pl-9 pr-3 py-2.5 min-h-[42px] rounded-xl border border-slate-300 text-sm"
           />
         </div>
       </div>

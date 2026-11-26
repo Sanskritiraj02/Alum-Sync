@@ -254,9 +254,9 @@ export default function ResumeAnalyzerPage() {
       ) : (
         <div className="space-y-6">
           {/* Top Summary & Re-analyze */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2.5 flex-wrap">
+          <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 min-w-0">
+            <div className="space-y-1 min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
                 <span className="px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-bold">
                   Completeness Score: {analysis.completeness_score}%
                 </span>
@@ -267,14 +267,14 @@ export default function ResumeAnalyzerPage() {
                   Method: {selectedResume.extraction_method || "pdf-parse"}
                 </span>
               </div>
-              <p className="text-sm text-slate-700 pt-2">{analysis.summary}</p>
+              <p className="text-sm text-slate-700 pt-2 break-words">{analysis.summary}</p>
             </div>
 
             <button
               type="button"
               onClick={handleReanalyze}
               disabled={reanalyzing}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 shrink-0"
+              className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-4 min-h-[42px] py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 shrink-0"
             >
               <RefreshCw className={`w-4 h-4 ${reanalyzing ? "animate-spin" : ""}`} />
               Re-analyze for Selected Role
@@ -282,8 +282,8 @@ export default function ResumeAnalyzerPage() {
           </div>
 
           {/* Skills & Skill Gaps */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+            <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4 min-w-0">
               <h2 className="text-base font-bold text-slate-900">Extracted Skills</h2>
               <div>
                 <p className="text-xs font-semibold text-slate-500 uppercase mb-2">
@@ -319,8 +319,8 @@ export default function ResumeAnalyzerPage() {
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
-              <h2 className="text-base font-bold text-slate-900">Skill-Gap Analysis & Recommended Skills</h2>
+            <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-3 min-w-0">
+              <h2 className="text-base font-bold text-slate-900">Skill-Gap Analysis &amp; Recommended Skills</h2>
               {(analysis.skill_gaps || []).length === 0 ? (
                 <p className="text-sm text-emerald-700 flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4" /> Great coverage for {analysis.target_role}!
@@ -330,13 +330,13 @@ export default function ResumeAnalyzerPage() {
                   {analysis.skill_gaps.map((gap, i) => (
                     <div
                       key={`${gap.skill}-${i}`}
-                      className="p-3 rounded-xl bg-amber-50/70 border border-amber-200 flex items-center justify-between gap-2"
+                      className="p-3 rounded-xl bg-amber-50/70 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                     >
-                      <div>
-                        <p className="text-sm font-semibold text-slate-900">{gap.skill}</p>
-                        <p className="text-xs text-slate-600">{gap.reason}</p>
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-slate-900 break-words">{gap.skill}</p>
+                        <p className="text-xs text-slate-600 break-words">{gap.reason}</p>
                       </div>
-                      <span className="px-2 py-0.5 rounded-md bg-white border border-amber-300 text-[11px] font-semibold text-amber-800 capitalize shrink-0">
+                      <span className="px-2 py-0.5 rounded-md bg-white border border-amber-300 text-[11px] font-semibold text-amber-800 capitalize shrink-0 self-start sm:self-center">
                         {gap.source === "alumni_network" ? "Alumni Demand" : "Role Core"}
                       </span>
                     </div>
@@ -347,8 +347,8 @@ export default function ResumeAnalyzerPage() {
           </div>
 
           {/* Education, Experience, Projects, Certifications */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-3 min-w-0">
               <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
                 <GraduationCap className="w-4 h-4 text-brand-600" /> Education Summary
               </h2>
@@ -382,7 +382,7 @@ export default function ResumeAnalyzerPage() {
               )}
             </div>
 
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4 min-w-0">
               <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
                 <Award className="w-4 h-4 text-emerald-600" /> Career Role Alignment & Suggestions
               </h2>
@@ -418,9 +418,9 @@ export default function ResumeAnalyzerPage() {
           </div>
 
           {/* Matching Alumni Based on Resume */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm min-w-0">
             <h2 className="text-base font-bold text-slate-900 mb-4">
-              Matching Alumni & Potential Mentors ({matchingAlumni.length})
+              Matching Alumni &amp; Potential Mentors ({matchingAlumni.length})
             </h2>
             {matchingAlumni.length === 0 ? (
               <p className="text-sm text-slate-500">
@@ -429,7 +429,7 @@ export default function ResumeAnalyzerPage() {
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {matchingAlumni.map((alumnus) => (
-                  <div key={alumnus.id} className="p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                  <div key={alumnus.id} className="p-4 rounded-xl border border-slate-200 flex flex-col justify-between min-w-0">
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2">
                         <div className="flex items-center gap-2.5 min-w-0">
@@ -445,12 +445,12 @@ export default function ResumeAnalyzerPage() {
                           {alumnus.matchingScore}%
                         </span>
                       </div>
-                      <p className="text-xs text-slate-600 mt-2">{alumnus.reasons?.[0]}</p>
+                      <p className="text-xs text-slate-600 mt-2 break-words">{alumnus.reasons?.[0]}</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setMentorAlumnus(alumnus)}
-                      className="mt-4 w-full py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800"
+                      className="mt-4 w-full min-h-[42px] py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800"
                     >
                       Request Mentorship
                     </button>

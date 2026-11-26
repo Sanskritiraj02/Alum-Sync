@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Check, CheckCheck, MessageSquare, Send } from "lucide-react";
+import { ArrowLeft, Check, CheckCheck, MessageSquare, Send } from "lucide-react";
 import { api } from "../../services/apiClient";
 import { supabase } from "../../services/supabaseClient";
 import { useAuth } from "../../context/AuthContext";
@@ -14,6 +14,7 @@ export default function MessagesPage() {
 
   const [conversations, setConversations] = useState([]);
   const [activeConv, setActiveConv] = useState(null);
+  const [mobileShowChat, setMobileShowChat] = useState(false);
   const [messages, setMessages] = useState([]);
   const [text, setText] = useState("");
   const [loading, setLoading] = useState(true);
@@ -29,9 +30,11 @@ export default function MessagesPage() {
       const targetId = selectId || searchParams.get("conversation");
       if (targetId) {
         const match = list.find((c) => c.id === targetId);
-        if (match) selectConversation(match);
-      } else if (!activeConv && list.length > 0) {
-        selectConversation(list[0]);
+        if (match) {
+          selectConversation(match, true);
+        }
+      } else if (!activeConv && list.length > 0 && typeof window !== "undefined" && window.innerWidth >= 768) {
+        selectConversation(list[0], false);
       }
     } catch (err) {
       showToast(err.message, "error");
@@ -40,8 +43,9 @@ export default function MessagesPage() {
     }
   };
 
-  const selectConversation = async (conv) => {
+  const selectConversation = async (conv, openMobile = true) => {
     setActiveConv(conv);
+    if (openMobile) setMobileShowChat(true);
     try {
       const res = await api.get(`/messages/conversations/${conv.id}`);
       setMessages(res.messages || []);
@@ -133,17 +137,21 @@ export default function MessagesPage() {
           description="Conversations are created automatically when a mentorship request is accepted, or when you message an alumnus."
         />
       ) : (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-3 min-h-[540px]">
-          {/* Conversation List */}
-          <div className="border-r border-slate-200 divide-y divide-slate-100 overflow-y-auto max-h-[600px]">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-3 h-[calc(100dvh-13.5rem)] min-h-[420px] md:h-[600px]">
+          {/* Conversation List — visible on mobile when !mobileShowChat, always visible on md+ */}
+          <div
+            className={`border-b md:border-b-0 md:border-r border-slate-200 divide-y divide-slate-100 overflow-y-auto h-full ${
+              mobileShowChat ? "hidden md:block" : "block"
+            }`}
+          >
             {conversations.map((conv) => {
               const selected = activeConv?.id === conv.id;
               return (
                 <button
                   key={conv.id}
                   type="button"
-                  onClick={() => selectConversation(conv)}
-                  className={`w-full text-left p-4 flex items-center gap-3 transition-colors ${
+                  onClick={() => selectConversation(conv, true)}
+                  className={`w-full text-left p-4 min-h-[64px] flex items-center gap-3 transition-colors ${
                     selected ? "bg-brand-50/70" : "hover:bg-slate-50"
                   }`}
                 >
@@ -154,7 +162,7 @@ export default function MessagesPage() {
                         {conv.otherUser?.full_name || "Member"}
                       </span>
                       {conv.unreadCount > 0 && (
-                        <span className="px-2 py-0.5 rounded-full bg-brand-600 text-white text-[10px] font-bold">
+                        <span className="px-2 py-0.5 rounded-full bg-brand-600 text-white text-[10px] font-bold shrink-0">
                           {conv.unreadCount}
                         </span>
                       )}
@@ -168,25 +176,38 @@ export default function MessagesPage() {
             })}
           </div>
 
-          {/* Chat Panel */}
-          <div className="md:col-span-2 flex flex-col h-[600px]">
+          {/* Chat Panel — full-width on mobile when mobileShowChat, 2 cols on md+ */}
+          <div
+            className={`md:col-span-2 flex flex-col h-full min-h-0 ${
+              mobileShowChat ? "flex" : "hidden md:flex"
+            }`}
+          >
             {activeConv ? (
               <>
-                <div className="px-5 py-3.5 border-b border-slate-200 flex items-center gap-3 bg-slate-50/60">
+                <div className="px-3 sm:px-5 py-3 border-b border-slate-200 flex items-center gap-2.5 sm:gap-3 bg-slate-50/60 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setMobileShowChat(false)}
+                    aria-label="Back to conversations"
+                    className="md:hidden inline-flex items-center gap-1 px-2.5 min-h-[40px] rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-100 shrink-0"
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                    <span>Back</span>
+                  </button>
                   <Avatar
                     name={activeConv.otherUser?.full_name || "User"}
                     src={activeConv.otherUser?.avatar_url}
                     size="sm"
                   />
-                  <div>
-                    <p className="text-sm font-bold text-slate-900">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-bold text-slate-900 truncate">
                       {activeConv.otherUser?.full_name || "Member"}
                     </p>
-                    <p className="text-xs text-slate-500 capitalize">{activeConv.otherUser?.role || ""}</p>
+                    <p className="text-xs text-slate-500 capitalize truncate">{activeConv.otherUser?.role || ""}</p>
                   </div>
                 </div>
 
-                <div className="flex-1 overflow-y-auto p-5 space-y-3 bg-slate-50/40">
+                <div className="flex-1 min-h-0 overflow-y-auto p-3.5 sm:p-5 space-y-3 bg-slate-50/40">
                   {messages.length === 0 ? (
                     <p className="text-center text-xs text-slate-400 mt-10">
                       No messages yet. Say hello to start the conversation!
@@ -197,13 +218,13 @@ export default function MessagesPage() {
                       return (
                         <div key={m.id} className={`flex ${isMine ? "justify-end" : "justify-start"}`}>
                           <div
-                            className={`max-w-[75%] rounded-2xl px-4 py-2.5 text-sm shadow-sm ${
+                            className={`max-w-[85%] sm:max-w-[75%] rounded-2xl px-3.5 sm:px-4 py-2.5 text-sm shadow-sm break-words ${
                               isMine
                                 ? "bg-brand-600 text-white rounded-br-sm"
                                 : "bg-white border border-slate-200 text-slate-800 rounded-bl-sm"
                             }`}
                           >
-                            <p className="whitespace-pre-wrap leading-relaxed">{m.content}</p>
+                            <p className="whitespace-pre-wrap leading-relaxed break-words">{m.content}</p>
                             <div
                               className={`flex items-center justify-end gap-1 mt-1 text-[10px] ${
                                 isMine ? "text-brand-200" : "text-slate-400"
@@ -230,25 +251,25 @@ export default function MessagesPage() {
                   <div ref={messagesEndRef} />
                 </div>
 
-                <form onSubmit={handleSend} className="p-4 border-t border-slate-200 bg-white flex gap-2">
+                <form onSubmit={handleSend} className="p-3 sm:p-4 border-t border-slate-200 bg-white flex items-center gap-2 shrink-0">
                   <input
                     type="text"
                     value={text}
                     onChange={(e) => setText(e.target.value)}
                     placeholder="Type a message..."
-                    className="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className="flex-1 min-w-0 px-3.5 sm:px-4 py-2.5 min-h-[44px] rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
                   />
                   <button
                     type="submit"
                     disabled={sending || !text.trim()}
-                    className="px-4 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 disabled:opacity-50 inline-flex items-center gap-1.5"
+                    className="px-4 py-2.5 min-h-[44px] rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 disabled:opacity-50 inline-flex items-center justify-center gap-1.5 shrink-0"
                   >
-                    <Send className="w-4 h-4" /> Send
+                    <Send className="w-4 h-4" /> <span className="hidden xs:inline sm:inline">Send</span>
                   </button>
                 </form>
               </>
             ) : (
-              <div className="flex-1 flex items-center justify-center text-sm text-slate-400">
+              <div className="flex-1 flex items-center justify-center text-sm text-slate-400 p-6 text-center">
                 Select a conversation to view messages
               </div>
             )}
