@@ -6,9 +6,13 @@ INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_typ
 VALUES
   ('resumes', 'resumes', FALSE, 10485760, ARRAY['application/pdf']),
   ('avatars', 'avatars', TRUE, 5242880, ARRAY['image/png', 'image/jpeg', 'image/webp'])
-ON CONFLICT (id) DO NOTHING;
+ON CONFLICT (id) DO UPDATE SET
+  public = EXCLUDED.public,
+  file_size_limit = EXCLUDED.file_size_limit,
+  allowed_mime_types = EXCLUDED.allowed_mime_types;
 
 -- Storage RLS for resumes (private per student folder <user_id>/<filename>)
+DROP POLICY IF EXISTS "Students upload own resumes" ON storage.objects;
 CREATE POLICY "Students upload own resumes"
   ON storage.objects FOR INSERT
   TO authenticated
@@ -17,6 +21,7 @@ CREATE POLICY "Students upload own resumes"
     AND (storage.foldername(name))[1] = auth.uid()::text
   );
 
+DROP POLICY IF EXISTS "Students and admins read own resumes" ON storage.objects;
 CREATE POLICY "Students and admins read own resumes"
   ON storage.objects FOR SELECT
   TO authenticated
@@ -28,6 +33,7 @@ CREATE POLICY "Students and admins read own resumes"
     )
   );
 
+DROP POLICY IF EXISTS "Students delete own resumes" ON storage.objects;
 CREATE POLICY "Students delete own resumes"
   ON storage.objects FOR DELETE
   TO authenticated
@@ -37,11 +43,13 @@ CREATE POLICY "Students delete own resumes"
   );
 
 -- Storage RLS for avatars (public read, owner upload/update/delete)
+DROP POLICY IF EXISTS "Public read avatars" ON storage.objects;
 CREATE POLICY "Public read avatars"
   ON storage.objects FOR SELECT
   TO public
   USING (bucket_id = 'avatars');
 
+DROP POLICY IF EXISTS "Authenticated users upload own avatar" ON storage.objects;
 CREATE POLICY "Authenticated users upload own avatar"
   ON storage.objects FOR INSERT
   TO authenticated
@@ -50,8 +58,18 @@ CREATE POLICY "Authenticated users upload own avatar"
     AND (storage.foldername(name))[1] = auth.uid()::text
   );
 
+DROP POLICY IF EXISTS "Authenticated users update own avatar" ON storage.objects;
 CREATE POLICY "Authenticated users update own avatar"
   ON storage.objects FOR UPDATE
+  TO authenticated
+  USING (
+    bucket_id = 'avatars'
+    AND (storage.foldername(name))[1] = auth.uid()::text
+  );
+
+DROP POLICY IF EXISTS "Authenticated users delete own avatar" ON storage.objects;
+CREATE POLICY "Authenticated users delete own avatar"
+  ON storage.objects FOR DELETE
   TO authenticated
   USING (
     bucket_id = 'avatars'

@@ -5,12 +5,15 @@ CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 -- Reusable updated_at trigger function
 CREATE OR REPLACE FUNCTION public.set_updated_at()
-RETURNS TRIGGER AS $$
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SET search_path = public
+AS $$
 BEGIN
   NEW.updated_at = NOW();
   RETURN NEW;
 END;
-$$ LANGUAGE plpgsql;
+$$;
 
 -- 1. Core Profiles (1:1 with Supabase auth.users)
 CREATE TABLE IF NOT EXISTS public.profiles (
@@ -32,6 +35,7 @@ CREATE TABLE IF NOT EXISTS public.profiles (
 CREATE INDEX IF NOT EXISTS idx_profiles_role ON public.profiles(role);
 CREATE INDEX IF NOT EXISTS idx_profiles_email ON public.profiles(LOWER(email));
 
+DROP TRIGGER IF EXISTS trg_profiles_updated_at ON public.profiles;
 CREATE TRIGGER trg_profiles_updated_at
   BEFORE UPDATE ON public.profiles
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -63,6 +67,7 @@ CREATE INDEX IF NOT EXISTS idx_student_profiles_user_id ON public.student_profil
 CREATE INDEX IF NOT EXISTS idx_student_profiles_department ON public.student_profiles(department);
 CREATE INDEX IF NOT EXISTS idx_student_profiles_grad_year ON public.student_profiles(graduation_year);
 
+DROP TRIGGER IF EXISTS trg_student_profiles_updated_at ON public.student_profiles;
 CREATE TRIGGER trg_student_profiles_updated_at
   BEFORE UPDATE ON public.student_profiles
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -105,6 +110,7 @@ CREATE INDEX IF NOT EXISTS idx_alumni_profiles_industry ON public.alumni_profile
 CREATE INDEX IF NOT EXISTS idx_alumni_profiles_grad_year ON public.alumni_profiles(graduation_year);
 CREATE INDEX IF NOT EXISTS idx_alumni_profiles_verified ON public.alumni_profiles(is_verified, verification_status);
 
+DROP TRIGGER IF EXISTS trg_alumni_profiles_updated_at ON public.alumni_profiles;
 CREATE TRIGGER trg_alumni_profiles_updated_at
   BEFORE UPDATE ON public.alumni_profiles
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -120,6 +126,7 @@ CREATE TABLE IF NOT EXISTS public.admin_profiles (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+DROP TRIGGER IF EXISTS trg_admin_profiles_updated_at ON public.admin_profiles;
 CREATE TRIGGER trg_admin_profiles_updated_at
   BEFORE UPDATE ON public.admin_profiles
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -171,6 +178,7 @@ CREATE TABLE IF NOT EXISTS public.resumes (
 
 CREATE INDEX IF NOT EXISTS idx_resumes_student_id ON public.resumes(student_id);
 
+DROP TRIGGER IF EXISTS trg_resumes_updated_at ON public.resumes;
 CREATE TRIGGER trg_resumes_updated_at
   BEFORE UPDATE ON public.resumes
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -199,6 +207,7 @@ CREATE TABLE IF NOT EXISTS public.resume_analysis (
 
 CREATE INDEX IF NOT EXISTS idx_resume_analysis_student_id ON public.resume_analysis(student_id);
 
+DROP TRIGGER IF EXISTS trg_resume_analysis_updated_at ON public.resume_analysis;
 CREATE TRIGGER trg_resume_analysis_updated_at
   BEFORE UPDATE ON public.resume_analysis
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -223,6 +232,7 @@ CREATE INDEX IF NOT EXISTS idx_mentorship_requests_student ON public.mentorship_
 CREATE INDEX IF NOT EXISTS idx_mentorship_requests_alumni ON public.mentorship_requests(alumni_id, status);
 CREATE INDEX IF NOT EXISTS idx_mentorship_requests_alumni_user ON public.mentorship_requests(alumni_user_id, status);
 
+DROP TRIGGER IF EXISTS trg_mentorship_requests_updated_at ON public.mentorship_requests;
 CREATE TRIGGER trg_mentorship_requests_updated_at
   BEFORE UPDATE ON public.mentorship_requests
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -244,6 +254,7 @@ CREATE TABLE IF NOT EXISTS public.mentorship_connections (
 CREATE INDEX IF NOT EXISTS idx_mentorship_connections_student ON public.mentorship_connections(student_id);
 CREATE INDEX IF NOT EXISTS idx_mentorship_connections_alumni_user ON public.mentorship_connections(alumni_user_id);
 
+DROP TRIGGER IF EXISTS trg_mentorship_connections_updated_at ON public.mentorship_connections;
 CREATE TRIGGER trg_mentorship_connections_updated_at
   BEFORE UPDATE ON public.mentorship_connections
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -266,6 +277,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_conversations_pair
 CREATE INDEX IF NOT EXISTS idx_conversations_p1 ON public.conversations(participant_one);
 CREATE INDEX IF NOT EXISTS idx_conversations_p2 ON public.conversations(participant_two);
 
+DROP TRIGGER IF EXISTS trg_conversations_updated_at ON public.conversations;
 CREATE TRIGGER trg_conversations_updated_at
   BEFORE UPDATE ON public.conversations
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -304,6 +316,7 @@ CREATE TABLE IF NOT EXISTS public.community_posts (
 CREATE INDEX IF NOT EXISTS idx_community_posts_author ON public.community_posts(author_id);
 CREATE INDEX IF NOT EXISTS idx_community_posts_type_created ON public.community_posts(post_type, created_at DESC);
 
+DROP TRIGGER IF EXISTS trg_community_posts_updated_at ON public.community_posts;
 CREATE TRIGGER trg_community_posts_updated_at
   BEFORE UPDATE ON public.community_posts
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -320,6 +333,7 @@ CREATE TABLE IF NOT EXISTS public.post_comments (
 
 CREATE INDEX IF NOT EXISTS idx_post_comments_post_id ON public.post_comments(post_id, created_at);
 
+DROP TRIGGER IF EXISTS trg_post_comments_updated_at ON public.post_comments;
 CREATE TRIGGER trg_post_comments_updated_at
   BEFORE UPDATE ON public.post_comments
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -356,6 +370,7 @@ CREATE TABLE IF NOT EXISTS public.events (
 CREATE INDEX IF NOT EXISTS idx_events_date ON public.events(event_date);
 CREATE INDEX IF NOT EXISTS idx_events_status ON public.events(status);
 
+DROP TRIGGER IF EXISTS trg_events_updated_at ON public.events;
 CREATE TRIGGER trg_events_updated_at
   BEFORE UPDATE ON public.events
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -397,6 +412,7 @@ CREATE TABLE IF NOT EXISTS public.job_opportunities (
 CREATE INDEX IF NOT EXISTS idx_job_opportunities_active_created ON public.job_opportunities(is_active, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_job_opportunities_posted_by ON public.job_opportunities(posted_by);
 
+DROP TRIGGER IF EXISTS trg_job_opportunities_updated_at ON public.job_opportunities;
 CREATE TRIGGER trg_job_opportunities_updated_at
   BEFORE UPDATE ON public.job_opportunities
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -447,6 +463,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
+DROP TRIGGER IF EXISTS trg_post_likes_count ON public.post_likes;
 CREATE TRIGGER trg_post_likes_count
   AFTER INSERT OR DELETE ON public.post_likes
   FOR EACH ROW EXECUTE FUNCTION public.sync_post_likes_count();
@@ -463,6 +480,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
+DROP TRIGGER IF EXISTS trg_post_comments_count ON public.post_comments;
 CREATE TRIGGER trg_post_comments_count
   AFTER INSERT OR DELETE ON public.post_comments
   FOR EACH ROW EXECUTE FUNCTION public.sync_post_comments_count();
